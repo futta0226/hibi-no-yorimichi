@@ -1,0 +1,21 @@
+---
+import { postLink, tagLink, excerpt, type Post } from '../lib/diary';
+import Arrow from './Arrow.astro';
+interface Props { entries: Post[] }
+const { entries } = Astro.props;
+---
+{entries.length ? (
+  <ul class="posts">
+    {entries.map((post) => (
+      <li class="post">
+        <time datetime={post.data.date}>{post.data.date.replaceAll('-', '.')}</time>
+        <h3><a href={postLink(post.id)}>{post.data.title}</a></h3>
+        {excerpt(post) && <p>{excerpt(post)}</p>}
+        <ul class="tags" aria-label="タグ">
+          {post.data.tags.map((tag) => <li><a href={tagLink(tag)}>#{tag}</a></li>)}
+        </ul>
+        <Arrow />
+      </li>
+    ))}
+  </ul>
+) : <p class="muted">まだ公開している日記はありません。</p>}

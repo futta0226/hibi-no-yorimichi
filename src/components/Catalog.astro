@@ -1,0 +1,21 @@
+---
+import { href, tagsOf, tagLink, type Post } from '../lib/diary';
+import PostList from './PostList.astro';
+interface Props { entries: Post[]; current?: string }
+const { entries, current } = Astro.props;
+const visible = current ? entries.filter(post => post.data.tags.includes(current)) : entries;
+---
+<section class="inner">
+  <header class="page-title">
+    <h1>日記</h1>
+    <span>{visible.length}件</span>
+  </header>
+  <nav class="filter" aria-label="タグで絞り込む">
+    <a href={href('diary/')} aria-current={!current ? 'page' : undefined}>すべて</a>
+    {tagsOf(entries).map(tag => (
+      <a href={tagLink(tag)} aria-current={tag === current ? 'page' : undefined}>#{tag}</a>
+    ))}
+  </nav>
+  <h2 class="sr-only">{current ? current + 'の日記' : 'すべての日記'}</h2>
+  <PostList entries={visible} />
+</section>

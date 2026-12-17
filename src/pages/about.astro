@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import { href } from '../lib/diary';
+import { profile } from '../data/profile';
+---
+<Layout section="about" title="自己紹介">
+  <article class="reading about">
+    <header class="page-title"><h1>自己紹介</h1></header>
+    <div class="prose">
+      <p>{profile.story}</p>
+      <h2>好きなもの</h2>
+      <dl>
+        {profile.interests.map(item => (
+          <div>
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+      <h2>このサイトについて</h2>
+      <p>{profile.about}</p>
+    </div>
+    <a class="more" href={href('archive/')}>振り返りを読む <Arrow /></a>
+  </article>
+</Layout>

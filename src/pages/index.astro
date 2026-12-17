@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/profile';
+import { href, posts } from '../lib/diary';
+import PostList from '../components/PostList.astro';
+import Arrow from '../components/Arrow.astro';
+const recent = (await posts()).slice(0, 3);
+---
+<Layout section="home">
+  <section class="hero">
+    <div class="lead">
+      <h1>{profile.headline}</h1>
+      <p>{profile.intro}</p>
+      <a class="more" href={href('about/')}>自己紹介を読む <Arrow /></a>
+    </div>
+    <img class="scene" src={href('coast.svg')} width="600" height="350" alt="夕暮れの海辺、岬を走る二両編成の列車" />
+  </section>
+  <section class="recent">
+    <header class="section-heading">
+      <h2>最近の日記</h2>
+      <a class="more" href={href('diary/')}>すべての日記 <Arrow /></a>
+    </header>
+    <PostList entries={recent} />
+  </section>
+</Layout>

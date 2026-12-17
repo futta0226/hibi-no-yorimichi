@@ -1,0 +1,182 @@
+/* 文具のような、わずかに温かい紙色と濃い青緑。外部フォントは読み込まない。 */
+:root {
+  --paper: #faf9f5;
+  --ink: #203c39;
+  --text: #334543;
+  --sub: #5b6e68;
+  --teal: #296158;
+  --russet: #ac4f30;
+  --hair: #d9dfd8;
+  --line: #afc0b7;
+  --tint: #edf1eb;
+  --mincho: 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'BIZ UDPMincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif;
+  --gothic: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic Medium', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--text);
+  font: 100% / 1.9 var(--gothic);
+  text-underline-offset: .3em;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, ul, dl, dd, blockquote { margin: 0; }
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+main { flex: 1; }
+main:focus { outline: none; }
+ol, ul { padding: 0; list-style: none; }
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--russet); }
+a:focus-visible { outline: 2px solid var(--russet); outline-offset: 4px; }
+::selection { background: #e6e2c5; color: var(--ink); }
+h1, h2, h3, .brand, .neighbors a { color: var(--ink); font-family: var(--mincho); line-height: 1.6; font-weight: 600; letter-spacing: .055em; }
+h1 { font-size: clamp(1.7rem, 3.3vw, 2.5rem); }
+h2 { font-size: clamp(1.37rem, 2.3vw, 1.72rem); }
+h3 { font-size: clamp(1.15rem, 1.7vw, 1.36rem); }
+time, .muted, .page-title > span { font-size: .87rem; font-variant-numeric: tabular-nums; color: var(--sub); }
+:target { scroll-margin-top: 2rem; }
+.frame { width: min(1060px, calc(100% - clamp(2.5rem, 11vw, 9rem))); margin-inline: auto; }
+.inner, .reading { margin: clamp(2.5rem, 6vw, 5rem) auto 0; }
+.inner { max-width: 960px; }
+.reading { max-width: 720px; }
+.skip, .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.skip:focus { top: 1rem; left: 1rem; width: auto; height: auto; clip-path: none; padding: .5rem 1rem; background: white; z-index: 10; }
+
+/* 共通の見出しとナビゲーション */
+.site-header, .site-footer, .nav, .brand, .section-heading, .more, .page-title, .meta, .tags, .filter {
+  display: flex; align-items: center;
+}
+.site-header, .site-footer, .section-heading, .page-title { justify-content: space-between; gap: 1rem; }
+.site-header { min-height: 100px; padding-block: 1.3rem; border-bottom: 1px solid var(--hair); }
+.brand { gap: .58rem; font-size: 1.46rem; letter-spacing: .085em; font-weight: 700; }
+.nav { gap: clamp(1.3rem, 3.2vw, 2.7rem); font-size: .91rem; font-weight: 500; letter-spacing: .055em; }
+.nav a { padding-block: .55rem; position: relative; }
+.nav a[aria-current]::after {
+  content: ''; height: 2px; left: 0; right: .05em; bottom: .15rem; position: absolute; background: var(--russet);
+}
+.site-footer { border-top: 1px solid var(--hair); margin-top: clamp(4rem, 8vw, 7rem); padding-block: 1.6rem 2rem; color: var(--sub); font-size: .82rem; }
+.site-footer a { padding: .45rem 0; }
+.more { width: fit-content; gap: .75rem; padding-block: .45rem; color: var(--teal); font-weight: 500; font-size: .9rem; letter-spacing: .04em; }
+.arrow { flex-shrink: 0; width: 1.35rem; color: var(--teal); }
+.arrow.back { rotate: 180deg; }
+a:hover .arrow, .post:has(h3 a:is(:hover, :focus-visible)) .arrow { color: var(--russet); }
+.page-title { margin-bottom: 1.6rem; }
+.section-heading { margin-bottom: 1.25rem; }
+.section-heading h2::before, .log h2::before {
+  content: ''; display: inline-block; width: .37em; height: .37em; border-radius: 50%; margin-right: .55em; background: var(--russet); vertical-align: .17em;
+}
+
+/* 表紙と新着一覧 */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 3%; align-items: center; padding: clamp(3.3rem, 5.4vw, 5.4rem) .3rem clamp(3.8rem, 6vw, 6rem); }
+.hero h1 { font-size: clamp(1.95rem, 3.5vw, 2.92rem); letter-spacing: .08em; line-height: 1.45; }
+.hero p { margin-block: 1.15rem; font-size: 1rem; line-height: 2.04; letter-spacing: .035em; max-width: 25em; }
+.scene { width: 100%; }
+.posts { border-top: 1px solid var(--line); }
+.post {
+  position: relative; padding: 1.75rem .35rem; display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) minmax(5rem, auto) 1.75rem; gap: .37rem 1.45rem; align-items: center;
+  border-bottom: 1px solid var(--hair);
+}
+.post time { grid-area: 1 / 1; font: 1.06rem / 1.6 Georgia, 'Times New Roman', serif; color: var(--sub); letter-spacing: .055em; }
+.post h3 { grid-area: 1 / 2; }
+.post h3 a::after { position: absolute; inset: 0; content: ''; }
+.post p { grid-area: 2 / 2 / 3 / 4; color: var(--sub); font-size: .93rem; line-height: 1.95; letter-spacing: .02em; }
+.tags { flex-wrap: wrap; gap: .3rem .9rem; color: var(--teal); font-size: .825rem; line-height: 1.7; }
+.tags a { position: relative; padding: .45rem 0; }
+.post .tags { grid-area: 1 / 3; justify-content: end; max-width: 14rem; }
+.post .arrow { grid-area: 1 / 4 / 3 / 5; justify-self: end; }
+.filter { gap: .6rem 1rem; flex-wrap: wrap; margin-bottom: 2rem; color: var(--teal); }
+.filter a { font-size: .91rem; padding: .4rem .8rem; border: 1px solid var(--hair); border-radius: .25rem; }
+.filter a:hover { border-color: currentColor; }
+.filter a[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* 本文と隣の記事への導線 */
+.reading-header { padding-bottom: 2rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+.reading-header h1 { margin-block: 1.65rem 1rem; }
+.meta { gap: .75rem 1.75rem; flex-wrap: wrap; }
+.prose { font-family: var(--mincho); font-size: 1.12rem; line-height: 2.08; letter-spacing: .04em; line-break: strict; color: #263835; }
+.prose > * + * { margin-top: 1.4em; }
+.prose h2, .prose h3 { margin-top: 2.2em; }
+.prose h2 { font-size: 1.4em; }
+.prose h3 { font-size: 1.15em; }
+.prose :is(h2, h3) + * { margin-top: .95em; }
+.prose a { color: var(--teal); text-decoration: underline; }
+.prose a:hover { color: var(--russet); }
+.prose img { margin-inline: auto; }
+.prose blockquote { padding: .75em 0 .75em 1.25em; border-left: 2px solid var(--russet); font-size: 1.12em; color: var(--teal); }
+.prose :is(ol, ul) { padding-left: 1.7em; list-style: revert; }
+.prose pre, .prose table { overflow-x: auto; display: block; max-width: 100%; }
+.prose pre { padding: .9em; font-size: .85em; line-height: 1.65; letter-spacing: 0; }
+.prose :not(pre) > code { background: var(--tint); padding: .2em .3em; }
+.prose table { border-collapse: collapse; }
+.prose :is(th, td) { padding: .4em .65em; border: 1px solid var(--hair); }
+.prose hr { border: none; border-top: 1px solid var(--line); margin-block: 2.5rem; }
+.neighbors { margin-top: 4rem; padding-top: 1.8rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; }
+.neighbors a { font-size: 1.05rem; }
+.neighbors a:hover { color: var(--russet); }
+.neighbors span { display: flex; align-items: center; gap: .4rem; color: var(--sub); font: .83rem / 1.8 var(--gothic); margin-bottom: .35rem; }
+.newer { text-align: right; grid-column: 2; }
+.newer span { justify-content: flex-end; }
+
+/* アーカイブと自己紹介 */
+.archive { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 8%; align-items: start; }
+.year { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+.year + .year { margin-top: 2.5rem; }
+.month { margin-top: .55rem; padding: .8rem 0; display: grid; align-items: baseline; grid-template-columns: 4rem minmax(0, 1fr); }
+.month + .month { border-top: 1px solid var(--hair); }
+.month h3 { font-size: 1.12rem; }
+.month a { display: grid; align-items: baseline; grid-template-columns: 3.5rem minmax(0, 1fr); padding-block: .5rem; }
+.log { background: var(--tint); padding: 1.6rem; }
+.log h2 { font-size: 1.3rem; }
+.log li { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #c9d4cb; }
+.log p { font-size: .93rem; margin-top: .24rem; }
+.about .page-title { border-bottom: 1px solid var(--line); padding-bottom: 1.35rem; }
+.about dl > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); border-top: 1px solid var(--hair); padding-block: .95rem; }
+.about dt { color: var(--teal); font-weight: 600; }
+.about .more { margin-top: 2rem; }
+
+/* 小さな画面では記事の日付とタグを一段にまとめ、本文の幅を確保 */
+@media (max-width: 900px) {
+  .post { grid-template-columns: 7rem minmax(0, 1fr) 1.3rem; gap: .4rem 1.15rem; }
+  .post h3 { grid-area: 2 / 1 / 3 / 3; }
+  .post .tags { grid-area: 1 / 2; justify-content: start; max-width: none; }
+  .post p { grid-area: 3 / 1 / 4 / 3; }
+  .post .arrow { grid-area: 2 / 3; }
+  .archive { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.3rem; }
+  .hero h1 { font-size: clamp(1.7rem, 3.8vw, 2.1rem); }
+}
+@media (max-width: 720px) {
+  .frame { width: min(34rem, calc(100% - 2.75rem)); }
+  .site-header { flex-direction: column; align-items: start; gap: .7rem; padding: 1.35rem 0 .5rem; }
+  .brand { font-size: 1.3rem; gap: .45rem; }
+  .brand img { width: 2.05rem; }
+  .nav { width: 100%; justify-content: space-between; gap: .45rem; font-size: .86rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 2.6rem 0 3rem; }
+  .hero h1 { font-size: clamp(1.57rem, 7.65vw, 2.37rem); }
+  .hero p { margin: .85rem 0 .65rem; line-height: 1.92; font-size: .97rem; }
+  .scene { max-width: 25rem; justify-self: center; }
+  .section-heading { margin-bottom: .85rem; gap: .4rem; }
+  .more { gap: .5rem; font-size: .83rem; }
+  .post { padding: 1.35rem 0; grid-template-columns: auto minmax(0, 1fr) 1.15rem; column-gap: .9rem; }
+  .post time { font-size: .98rem; }
+  .post .tags { grid-column: 2 / 4; gap: .48rem; }
+  .post p { grid-column: 1 / -1; font-size: .9rem; }
+  .filter { gap: .6rem; }
+  .filter a { padding-inline: .65rem; font-size: .86rem; }
+  .archive { grid-template-columns: minmax(0, 1fr); }
+  .month { grid-template-columns: 3.6rem minmax(0, 1fr); }
+  .month a { grid-template-columns: 3rem minmax(0, 1fr); }
+  .reading-header { padding-bottom: 1.5rem; margin-bottom: 1.75rem; }
+  .reading-header h1 { margin-block: 1.15rem .9rem; }
+  .prose { font-size: 1.04rem; line-height: 2.02; }
+  .neighbors { margin-top: 3rem; gap: 1rem; }
+  .neighbors a { font-size: .95rem; }
+  .about dl > div { display: block; }
+  .site-footer { font-size: .75rem; gap: .45rem; }
+}
+@media (max-width: 355px) {
+  .frame { width: calc(100% - 2rem); }
+  .nav { font-size: .8rem; }
+  .section-heading h2 { font-size: 1.2rem; }
+  .more { font-size: .79rem; }
+}

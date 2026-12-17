@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Catalog from '../../components/Catalog.astro';
+import { posts, tagSlug, tagsOf, type Post } from '../../lib/diary';
+export async function getStaticPaths() {
+  const entries = await posts();
+  return tagsOf(entries).map(tag => ({
+    params: { tag: tagSlug(tag) }, props: { tag, entries },
+  }));
+}
+interface Props { tag: string; entries: Post[] }
+const { tag, entries } = Astro.props;
+---
+<Layout section="diary" title={'#' + tag + 'の日記'}>
+  <Catalog entries={entries} current={tag} />
+</Layout>

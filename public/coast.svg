@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 350" fill="none">
+  <title>海辺の寄り道</title>
+  <defs>
+    <pattern id="paper" patternUnits="userSpaceOnUse" width="6" height="9">
+      <path d="M2 1h.7M4 6h.4" stroke="#fff" stroke-opacity=".37" stroke-width=".9"/>
+    </pattern>
+    <pattern id="shade" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#f2f2e5" opacity=".24" stroke-width="1.4" d="M0 0v6"/>
+    </pattern>
+    <g id="tree">
+      <path fill="currentColor" d="M0 1-1-11-10-8-4-15-8-14-3-21-7-20-2-28-4-28 0-40 4-28 2-28 7-21 4-21 8-15 5-15 10-9 1-11 1 1Z"/>
+    </g>
+    <g id="trees" fill="currentColor">
+      <use xlink:href="#tree" transform="translate(0 1) scale(.7)"/>
+      <use xlink:href="#tree" transform="translate(8 -3) scale(.9)"/>
+      <use xlink:href="#tree" transform="translate(18 4) scale(.8)"/>
+      <use xlink:href="#tree" transform="translate(28 2) scale(1.2)"/>
+      <use xlink:href="#tree" transform="translate(38 -1) scale(.85)"/>
+      <use xlink:href="#tree" transform="translate(48 -2) scale(.65)"/>
+      <use xlink:href="#tree" transform="translate(55 3) scale(.92)"/>
+    </g>
+    <g id="car">
+      <rect x="5" y="-26" width="97" height="4" fill="#274444" rx="2"/>
+      <rect x="13" y="-28" width="19" height="3" fill="#48615a" rx="1"/>
+      <rect x="71" y="-28" width="20" height="3" fill="#48615a" rx="1"/>
+      <path d="M0-5v-7l3-10 4-2h96v20H1Z" fill="#f8e8bf"/>
+      <path d="M0-12h5v-9H3Zm10-9h6v9h-6zm10 0h8v9h-8zm10 0h8v9h-8zm10 0h8v9h-8zm10 0h6v9h-6zm10 0h8v9h-8zm10 0h8v9h-8zm10 0h8v9h-8zm11 0h6v9h-6z" fill="#294946"/>
+      <path fill="#c85d34" d="M0-11h103v7H0Z"/>
+      <path stroke="#faf1df" stroke-width=".9" d="M3-9h100"/>
+      <path stroke="#8e6746" stroke-width=".8" d="M8-5v-17h10v17m31 0v-17h9v17m32 0v-17h9v17"/>
+      <path d="M4-3h103" stroke="#203f40" stroke-width="2"/>
+      <g fill="#233d39"><circle cx="14" cy="-2" r="3"/><circle cx="22" cy="-2" r="3"/><circle cx="87" cy="-2" r="3"/><circle cx="95" cy="-2" r="3"/></g>
+    </g>
+    <g id="bird" stroke="#2c5756" stroke-width="2.3" stroke-linecap="round">
+      <path d="M-12 0Q-3-1 0 5Q3-1 12-2"/>
+    </g>
+    <clipPath id="point">
+      <path d="M0 0h600v238l-80 0-70 43-32 14-45 17-43 6H0Z"/>
+    </clipPath>
+  </defs>
+  <!-- 海と山。紙の余白を輪郭に使い、列車の窓と海鳥だけを細かく描く。 -->
+  <circle cx="210" cy="110" r="65" fill="#df8353"/>
+  <circle cx="210" cy="110" r="65" fill="url(#paper)"/>
+  <path d="M62 106h127m-26 7h56m16-32h63M130 99h27m-32 15h20" stroke="#faf9f5" stroke-width="2.4" stroke-linecap="round"/>
+  <g stroke="#9fb2a9" stroke-width="1.5" stroke-linecap="round">
+    <path d="M96 106h47m-25 7h21m131-32h58m-30-6h47m-254 42h15m294-53h62"/>
+  </g>
+  <use xlink:href="#bird" transform="translate(336 52) rotate(-12) scale(.66)"/>
+  <use xlink:href="#bird" transform="translate(370 39) rotate(6) scale(.9)"/>
+  <use xlink:href="#bird" transform="translate(374 67) rotate(-10) scale(.53)"/>
+  <path d="M53 186q23-8 38-26l20-14 8 2 26-14q16 4 31 18l19 10 42-16 32-19 22 6q21-9 38-23l20 3 39-25 11 6 16-4 24 16 61 33 31 43Z" fill="#b3c6bd"/>
+  <path d="M58 186q23-8 38-26l20-14 8 2 26-14q16 4 31 18l19 10 42-16 32-19 22 6q21-9 38-23l20 3 39-25 11 6 16-4 24 16 61 33 31 43Z" fill="url(#shade)"/>
+  <path d="M315 159q40-44 80-52l11 14 30 8 18-5 25-24q15 12 28 13l27 41-18 25-135 11ZM80 181l26-16 25 1 15-11 12 3 8 8 15 3 20 12Z" fill="#819f96"/>
+  <path d="M26 183c84-7 194 0 347-7l110 81-215 25-71-19-63-1-43-17 75-6-83-8 6-5-31-2 69-8-40-5 12-4-53-3 63-7-100-4 109-6Z" fill="#b4ccc3"/>
+  <path d="M417 138q29 18 41 10l28-17 26 13 12 12q-4 16-7 38l-95-11-8-15-26 2-14-15Z" fill="#426e68"/>
+  <g stroke="#faf9f5" stroke-width="2" stroke-linecap="round">
+    <path d="M138 190h43m46-6h22m-63 0h22m-71 14h60m68-3h97m-74-5h43m-265 6h38m-7 12h42m16-2h11m-62 7h20m-9 8h71m22-13h55m-53 6h49m-33 10h33m-203 1h38m88 29h40m-71-16h57m-103-7h49"/>
+  </g>
+  <path d="M185 185h54m-72 8h66m-37 6h23m-50 7h39m-21 9h44m-33 7h16m-33 8h22" stroke="#fff0cb" stroke-linecap="round" stroke-width="2.5"/>
+  <g fill="#376661">
+    <path d="M65 181l22-3q16-10 31-8l11-9 7 6 13 1 9 8 26 7Z"/>
+    <path d="M129 166v-18h8l1 19zm-1-20h11l-6-5zm2 1h6v2h-6z"/>
+  </g>
+  <path d="M133 151v14" stroke="#fbefd7" stroke-width="3"/>
+  <use xlink:href="#trees" color="#527c70" transform="translate(400 167) scale(.91)"/>
+  <use xlink:href="#trees" color="#406761" transform="translate(482 164) scale(.87)"/>
+  <path d="M243 211q57-11 94-21l98-27 71 3 40 62-29 14-30 13-51-6H305Z" fill="#6c9285"/>
+  <path d="M196 248l40-17 18-12 51 3 48-20 50-10 56-11 81 23-32 39-121 39-97 10-90-10-33-12 86-4-61-11z" fill="#466e63"/>
+  <path d="M196 248l40-17 18-12 51 3 48-20 50-10 56-11 81 23-32 39-121 39-97 10-90-10-33-12 86-4-61-11z" fill="url(#shade)"/>
+  <g stroke="#496965" stroke-width="2.1">
+    <path d="M234 231v-73m-7 5h19m57 62v-82m-8 5h18m90 75V131m-10 6h19m66 78v-88m-9 6h19"/>
+    <path stroke-width="1" d="M234 164q34-2 69-16 51 3 100-11 43 5 75-4l36 2m-280 36q29-1 69-16 49 4 100-11 43 5 75-4l37 3"/>
+  </g>
+  <g transform="translate(216 221) rotate(-5)">
+    <use xlink:href="#car"/><use xlink:href="#car" transform="translate(211 0) scale(-1 1)"/>
+    <path d="M-6 1h245" stroke="#1d403d" stroke-width="4"/>
+    <path d="M-5 4h237" stroke="#e1d6b2" stroke-width="2"/>
+    <path d="M-6 6h236" stroke="#233f3f" stroke-width="5"/>
+    <path d="M-1 9h220l-3 27h-8q-4-18-23-18t-21 29h-8q-3-27-22-27t-23 34h-8q-1-33-20-33T60 52h-8Q51 20 32 20T9 43h-8Z" fill="#2a504e"/>
+  </g>
+  <path fill="#335e53" d="m148 256 6-10 9-2 12-9 20-6 18-10 12 3 2 8-10 10-25 5Z"/>
+  <use xlink:href="#trees" color="#2c5751" transform="translate(168 238) rotate(-14) scale(.6)"/>
+  <g color="#234f4d">
+    <use xlink:href="#trees" transform="translate(495 201) scale(1.42)"/>
+    <use xlink:href="#tree" transform="translate(502 198) scale(1.86)"/>
+    <use xlink:href="#tree" transform="translate(477 201) scale(1.9)"/>
+    <use xlink:href="#tree" transform="translate(454 202) scale(1.27)"/>
+  </g>
+  <path d="M92 276q59 1 87-4l31-14 22-4 18-11 26 4 46 13 69-12 35-18 20-7 8-23 38-22 28 10 40 7 34 8-32 8 20 4-53 10 14 5-35 5 30 2-47 7-56 34-53 10-54 18-111-5-53-9 26-3-102-3 36-3z" fill="#285752"/>
+  <path d="M125 285q55-7 83-17l26-2 25-11 21 5 64 15 45 6-38 9-70 9-85-4-27-7z" fill="#638c74"/>
+  <use xlink:href="#trees" color="#234e48" transform="translate(240 288) scale(.65)"/>
+  <g clip-path="url(#point)">
+  <use xlink:href="#trees" color="#183c3d" transform="translate(371 296) scale(1.62)"/>
+  <use xlink:href="#trees" color="#18403e" transform="translate(450 259) scale(1.28)"/>
+  <use xlink:href="#trees" color="#183e3e" transform="translate(328 308) scale(1.15)"/>
+  </g>
+  <path d="M157 307q93-2 122-14l24-16 30 10 81-12 51-35 55-2-31 14 12 3-49 24-40 14-39 19-45 6-75-1-60-6 24-1Z" fill="#173f40"/>
+  <path d="M190 324h98m22 4h40m-117-2h17m-149-32h44m348-19h33m-431-15h51M62 254h21m198 50 12-7-2 7 16-10m-82-13 35-10m-20 10 42-12" stroke="#8fa392" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

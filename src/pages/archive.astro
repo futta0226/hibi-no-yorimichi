@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { activities } from '../data/log';
+import { japaneseDate, postLink, posts } from '../lib/diary';
+
+const list = await posts();
+const log = [...activities].sort((a, b) => b.date.localeCompare(a.date));
+const years = [...new Set(list.map(p => p.data.date.slice(0, 4)))];
+// 記事の降順を維持したまま年月別にまとめます。
+const months = [...new Set(list.map(p => p.data.date.slice(0, 7)))];
+---
+<Layout section="archive" title="振り返り">
+  <div class="inner">
+    <header class="page-title">
+      <h1>振り返り</h1>
+    </header>
+    <nav class="filter" aria-label="年・活動記録へ移動">
+      {years.map(year => <a href={'#y' + year}>{year}年</a>)}
+      <a href="#log">活動ログ</a>
+    </nav>
+    <div class="archive">
+      <section aria-label="年月別の日記">
+        {!list.length && <p class="muted">まだ公開している日記はありません。</p>}
+        {years.map(year => (
+          <section class="year" id={'y' + year}>
+            <h2>{year}年</h2>
+            {months.filter(month => month.startsWith(year)).map(month => (
+              <section class="month">
+                <h3>{Number(month.slice(5))}月</h3>
+                <ul>
+                  {list.filter(p => p.data.date.startsWith(month)).map(p => (
+                    <li>
+                      <a href={postLink(p.id)}>
+                        <time datetime={p.data.date}>{Number(p.data.date.slice(8))}日</time>
+                        <span>{p.data.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </section>
+        ))}
+      </section>
+      <section class="log" id="log">
+        <h2>活動ログ</h2>
+        {log.length ? (
+          <ol>
+            {log.map(item => (
+              <li>
+                <time datetime={item.date}>{japaneseDate(item.date)}</time>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+        ) : <p class="muted">活動の記録はまだありません。</p>}
+      </section>
+    </div>
+  </div>
+</Layout>

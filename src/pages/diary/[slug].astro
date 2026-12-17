@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Arrow from '../../components/Arrow.astro';
+import { posts, href, tagLink, postLink, japaneseDate, excerpt, type Post } from '../../lib/diary';
+export async function getStaticPaths() {
+  const list = await posts();
+  return list.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, older: list[i + 1], newer: list[i - 1] },
+  }));
+}
+interface Props { post: Post; older?: Post; newer?: Post }
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post);
+---
+<Layout section="diary" title={post.data.title} description={excerpt(post) || post.data.title}>
+  <article class="reading">
+    <header class="reading-header">
+      <a class="more" href={href('diary/')}><Arrow back /> 日記一覧</a>
+      <h1>{post.data.title}</h1>
+      <div class="meta">
+        <time datetime={post.data.date}>{japaneseDate(post.data.date)}</time>
+        <ul class="tags" aria-label="タグ">
+          {post.data.tags.map(tag => <li><a href={tagLink(tag)}>#{tag}</a></li>)}
+        </ul>
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+    <nav class="neighbors" aria-label="前後の日記">
+      {older && <a href={postLink(older.id)}><span><Arrow back /> 前の日記</span>{older.data.title}</a>}
+      {newer && <a class="newer" href={postLink(newer.id)}><span>次の日記 <Arrow /></span>{newer.data.title}</a>}
+    </nav>
+  </article>
+</Layout>
