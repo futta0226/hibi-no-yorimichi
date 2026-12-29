@@ -180,3 +180,7 @@ a:hover .arrow, .post:has(h3 a:is(:hover, :focus-visible)) .arrow { color: var(-
   .section-heading h2 { font-size: 1.2rem; }
   .more { font-size: .79rem; }
 }
+
+
+/* 12月28日の日記の写真 */
+.prose img[alt="大学から見えた富士山"] { width: min(85%, 480px); }
