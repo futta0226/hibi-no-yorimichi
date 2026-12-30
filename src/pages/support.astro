@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import { href } from '../lib/diary';
+
+// 公開回答用フォーム。個人メールアドレスや編集リンクは掲載しない。
+const contactUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdZOpsHD7UEdlyt0EuE0aprBq_OxEJrqeU0K-xtenL_XIckLg/viewform?usp=publish-editor';
+const contributionUrl = '';
+const projectTitle = '大学オーケストラの内側を訪ねて';
+---
+<Layout section="support" title="活動と応援" description="物理、音楽、そして旅。取り組んでいる活動と、応援・ご協力について。">
+  <article class="reading about support">
+    <header class="page-title"><h1>活動と応援</h1></header>
+    <div class="prose">
+      <p>物理を学びながら、音楽や大学オーケストラの運営にも携わってきました。これからも、自分で問いを立て、実際に足を運び、そこで得たことを記録していきたいと考えています。</p>
+      <section class="support-project" aria-labelledby="project-title">
+        <span class="support-kicker">今、取り組みたいこと</span>
+        <h2 id="project-title">{projectTitle}</h2>
+        <p>日本と欧米の大学オーケストラを比較する教養卒論の取り組みを、現地での調査へ発展させたいと考えています。演奏だけでなく、団員募集や練習、演奏会の企画、資金調達など、学生がどのようにオーケストラを支えているのかを知りたいです。</p>
+        <p>すでに欧州の学生オーケストラ一団体から練習見学の許可をいただいています。今後、他の団体にも訪問を相談し、許可が得られれば団員への聞き取りも行いたいと思っています。</p>
+        <p>得られた知見は、文章として整理し、日本の大学オーケストラの運営や、企画中の合同演奏会にも役立てていきたいと考えています。</p>
+      </section>
+      <h2>ご協力いただけること</h2>
+      <ul class="support-list">
+        <li><strong>ご紹介・情報提供</strong><span>海外の大学オーケストラや関係者をご存じでしたら、情報をいただけるとうれしいです。</span></li>
+        <li><strong>活動費のご支援</strong><span>見学・取材に必要な移動費、宿泊費、調査資料費などの一部に充てたいと考えています。</span></li>
+        <li><strong>活動を知っていただくこと</strong><span>過程や成果は、公開の許可をいただけた範囲でこのサイトに記録していきます。</span></li>
+      </ul>
+      <aside class="support-contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">応援・ご協力の窓口</h2>
+        {contactUrl ? <a class="support-button" href={contactUrl}>ご支援・協力についてのお問い合わせ <Arrow /></a> : <p>連絡先・支援の受付方法は準備中です。</p>}
+        {contributionUrl && <a class="support-button secondary" href={contributionUrl}>活動を支援する <Arrow /></a>}
+        <p class="support-note">活動費のご支援や協賛に関するご相談も承ります。ご意向を伺い、使途とお受け取り方法を個別にご案内します。<br />フォームでお名前（任意）、返信先メールアドレス、ご相談内容をお送りください。このフォームから直接お支払いをお願いすることはありません。<br />このページは個人の活動に関するものです。大学・管弦楽団の公式な寄付窓口とは別であり、楽団へのご寄付については<a href="https://isct-orch.com/posts/donation/">楽団公式サイト</a>をご確認ください。</p>
+      </aside>
+      <p>読んでくださったこと自体が、とてもうれしいです。ありがとうございます。</p>
+    </div>
+    <a class="more" href={href('diary/')}>日記を読む <Arrow /></a>
+  </article>
+</Layout>
+<style>
+  .support-project { background: var(--tint); padding: clamp(1.3rem,4vw,2rem); border-left: 2px solid var(--teal); }
+  .support-project h2 { margin: .3rem 0 1rem; }
+  .support-project p + p { margin-top: 1em; }
+  .support-kicker { font: .82rem/1.5 var(--gothic); color: var(--teal); letter-spacing: .1em; }
+  .support-list { list-style: none; padding: 0; }
+  .support-list li { border-top: 1px solid var(--hair); padding-block: .9rem; }
+  .support-list li:last-child { border-bottom: 1px solid var(--hair); }
+  .support-list strong { display: block; color: var(--ink); font-size: 1em; }
+  .support-list span { display: block; font-size: .93em; }
+  .support-contact { border: 1px solid var(--line); padding: clamp(1rem,3vw,1.6rem); }
+  .support-contact h2 { margin: 0 0 .6em; font-size: 1.24em; }
+  .support-button { display: flex; align-items: center; justify-content: space-between; gap: .8em; max-width: max-content; padding: .6rem .9rem; margin: .75em 0; font: 550 .92rem/1.6 var(--gothic); color: var(--paper); background: var(--ink); text-decoration: none; border-radius: .2rem; }
+  .support-button.secondary { color: var(--ink); background: var(--tint); }
+  .support-button :global(.arrow) { color: currentColor; }
+  .support-button:hover { background: var(--teal); color: var(--paper); }
+  .support-note { font: .83rem/1.9 var(--gothic); margin-top: 1em; color: var(--sub); }
+</style>
