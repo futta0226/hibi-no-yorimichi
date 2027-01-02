@@ -7,6 +7,9 @@ import { profile } from '../data/profile';
 <Layout section="about" title="自己紹介">
   <article class="reading about">
     <header class="page-title"><h1>自己紹介</h1></header>
+    <figure class="profile-photo">
+      <img src={href('images/profile-violin.jpg')} alt="芝生に座ってヴァイオリンを弾く西野風太" width="1152" height="1536" decoding="async" />
+    </figure>
     <div class="prose">
       <p>{profile.story}</p>
       <h2>好きなもの</h2>
@@ -25,3 +28,16 @@ import { profile } from '../data/profile';
     <a class="more" href={href('support/')}>活動と応援について <Arrow /></a>
   </article>
 </Layout>
+
+<style>
+  .profile-photo {
+    max-width: 340px;
+    margin: 1.5rem auto 2rem;
+  }
+  .profile-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+</style>
